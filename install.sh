@@ -58,10 +58,10 @@ say "Linking dotfiles"
 link zsh/.zshrc              "$HOME/.zshrc"
 link zsh/.zprofile           "$HOME/.zprofile"
 link vim/.vimrc              "$HOME/.vimrc"
-link tmux/.tmux.conf         "$HOME/.tmux.conf"
 link git/.gitconfig          "$HOME/.gitconfig"
 link nvim                    "$HOME/.config/nvim"
 link wezterm/wezterm.lua     "$HOME/.config/wezterm/wezterm.lua"
+link starship/starship.toml  "$HOME/.config/starship.toml"
 
 # 3. Claude Code
 say "Setting up Claude Code"

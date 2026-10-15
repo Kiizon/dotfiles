@@ -1,7 +1,7 @@
--- Leader must be set before plugins load
-vim.g.mapleader = " "
+vim.g.mapleader = " "        -- must be set before plugins load
+vim.g.loaded_netrw = 1       -- nvim-tree replaces the built-in file browser
+vim.g.loaded_netrwPlugin = 1
 
--- Options (mirrors ~/.vimrc: 4-space indent, line numbers, bracket matching)
 local o = vim.opt
 o.number = true
 o.relativenumber = true
@@ -9,17 +9,15 @@ o.expandtab = true
 o.tabstop = 4
 o.softtabstop = 4
 o.shiftwidth = 4
-o.autoindent = true
 o.showmatch = true
 o.ignorecase = true
 o.smartcase = true
 o.clipboard = "unnamedplus"
-o.termguicolors = true
 o.signcolumn = "yes"
 o.undofile = true
 o.scrolloff = 8
 
--- Bootstrap lazy.nvim
+-- Plugin manager
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 if not vim.uv.fs_stat(lazypath) then
   vim.fn.system({ "git", "clone", "--filter=blob:none", "--branch=stable",
@@ -28,17 +26,17 @@ end
 vim.opt.rtp:prepend(lazypath)
 
 require("lazy").setup({
-  -- Theme: Rose Pine Moon (matches WezTerm), transparent so WezTerm's blur shows through
+  -- Theme matching WezTerm; transparent so the blur shows through
   { "rose-pine/neovim", name = "rose-pine", priority = 1000,
     config = function()
       require("rose-pine").setup({ variant = "moon", styles = { transparency = true } })
       vim.cmd.colorscheme("rose-pine")
     end },
 
-  { "nvim-tree/nvim-tree.lua", dependencies = "nvim-tree/nvim-web-devicons", opts = {} },
+  { "nvim-tree/nvim-tree.lua", dependencies = "nvim-tree/nvim-web-devicons",
+    opts = { view = { width = 32 }, update_focused_file = { enable = true }, renderer = { group_empty = true } } },
   { "nvim-telescope/telescope.nvim", dependencies = "nvim-lua/plenary.nvim" },
 
-  -- master branch: the README says main needs Neovim 0.12, and this machine has 0.11
   { "nvim-treesitter/nvim-treesitter", branch = "master", lazy = false, build = ":TSUpdate",
     config = function()
       require("nvim-treesitter.configs").setup({
@@ -49,11 +47,12 @@ require("lazy").setup({
       })
     end },
 
-  -- LSP: mason installs servers, mason-lspconfig v2 enables them automatically (nvim 0.11+)
+  -- Language servers: Mason installs them and turns them on
   { "mason-org/mason-lspconfig.nvim",
     dependencies = { { "mason-org/mason.nvim", opts = {} }, "neovim/nvim-lspconfig" },
     opts = { ensure_installed = { "lua_ls", "pyright", "ts_ls", "clangd", "gopls", "jdtls" } } },
 
+  -- Autocomplete: Tab/Shift+Tab to move, Enter to accept
   { "hrsh7th/nvim-cmp", dependencies = { "hrsh7th/cmp-nvim-lsp", "hrsh7th/cmp-buffer", "hrsh7th/cmp-path" },
     config = function()
       local cmp = require("cmp")
@@ -70,24 +69,18 @@ require("lazy").setup({
       vim.lsp.config("*", { capabilities = require("cmp_nvim_lsp").default_capabilities() })
     end },
 
-  -- Replaces the hand-written bracket/quote pairing in ~/.vimrc
   { "windwp/nvim-autopairs", event = "InsertEnter", opts = {} },
-
-  { "lewis6991/gitsigns.nvim", opts = {} },
+  { "lewis6991/gitsigns.nvim", opts = { current_line_blame = true } },  -- who changed this line
   { "nvim-lualine/lualine.nvim", opts = {} },
-  { "folke/which-key.nvim", event = "VeryLazy", opts = {} },
+  { "folke/which-key.nvim", event = "VeryLazy", opts = {} },  -- press Space and wait to see keys
 })
 
--- Keymaps (leader = space)
 local map = vim.keymap.set
 map("n", "<leader>e", "<cmd>NvimTreeToggle<CR>", { desc = "File tree" })
-map("n", "<leader>ff", "<cmd>Telescope find_files<CR>", { desc = "Find file" })
-map("n", "<leader>fg", "<cmd>Telescope live_grep<CR>", { desc = "Search text" })
-map("n", "<leader>fb", "<cmd>Telescope buffers<CR>", { desc = "Open buffers" })
+map("n", "<leader>f", "<cmd>Telescope find_files<CR>", { desc = "Find file" })
+map("n", "<leader>s", "<cmd>Telescope live_grep<CR>", { desc = "Search text" })
+map("n", "<leader>b", "<cmd>Telescope buffers<CR>", { desc = "Open buffers" })
 map("n", "<leader>w", "<cmd>w<CR>", { desc = "Save" })
 map("n", "gd", vim.lsp.buf.definition, { desc = "Go to definition" })
-map("n", "gr", vim.lsp.buf.references, { desc = "References" })
 map("n", "K", vim.lsp.buf.hover, { desc = "Hover docs" })
-map("n", "<leader>rn", vim.lsp.buf.rename, { desc = "Rename symbol" })
-map("n", "<leader>ca", vim.lsp.buf.code_action, { desc = "Code action" })
-map("n", "<leader>d", vim.diagnostic.open_float, { desc = "Line diagnostics" })
+map("x", "p", "P", { desc = "Paste without losing the clipboard" })

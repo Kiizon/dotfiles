@@ -1,36 +1,42 @@
-# Editor + terminal workflow
+# Terminal
+cask "wezterm"
+cask "font-hack-nerd-font"
+brew "starship"
+brew "zsh-autosuggestions"
+brew "zsh-syntax-highlighting"
+
+# Command-line tools
 brew "neovim"
-brew "tmux"
+brew "git"
+brew "gh"
+brew "lazygit"
 brew "ripgrep"
 brew "fd"
 brew "fzf"
 brew "eza"
 brew "bat"
-brew "jq"     # used by claude/apply-policy.sh
-brew "lazygit"
-brew "git"
-brew "gh"
-brew "node"   # Mason needs it for pyright / ts_ls
+brew "jq"
 
-# Languages + tools you already use
+# Languages
+brew "node"
 brew "go"
 brew "python@3.12"
 brew "pipx"
 brew "openjdk"
 brew "javacc"
-brew "ffmpeg"
-brew "yt-dlp"
-brew "poppler"
-brew "awscli"
-brew "cocoapods"
+
+# Databases and containers
+brew "mysql"
+brew "postgresql@16"
 brew "colima"
 brew "docker"
 brew "docker-buildx"
 brew "docker-compose"
-brew "mysql"
-brew "postgresql@16"
 
-# Apps + fonts
-cask "wezterm"
-cask "font-hack-nerd-font"
+# Other
+brew "awscli"
+brew "cocoapods"
+brew "ffmpeg"
+brew "yt-dlp"
+brew "poppler"
 cask "rectangle"
