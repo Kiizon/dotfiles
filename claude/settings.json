@@ -1,7 +1,8 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
   "env": {
-    "EDITOR": "nvim"
+    "EDITOR": "nvim",
+    "MAC_CHROMIUM_TMPDIR": "/tmp/claude-501"
   },
   "attribution": {
     "commit": "",
@@ -96,6 +97,12 @@
   },
   "sandbox": {
     "enabled": true,
+    "network": {
+      "allowLocalBinding": true,
+      "allowUnixSockets": [
+        "/tmp/claude-501"
+      ]
+    },
     "filesystem": {
       "denyWrite": [
         "~/.ssh",

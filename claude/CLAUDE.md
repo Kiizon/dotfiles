@@ -10,3 +10,10 @@
 - Don't add Co-Authored-By or "Generated with Claude" lines to commits or PRs.
 - Ask before installing packages or pushing to a remote.
 - Never read or print secrets (.env files, ~/.ssh, cloud credentials).
+
+## Headless Chrome in the Bash sandbox
+- Use Playwright's Chromium (`~/Library/Caches/ms-playwright/`), not /Applications/Google Chrome.app, which can't start sandboxed.
+- Always pass `--single-process`: multi-process Chromium needs to register a Mach service, which the sandbox blocks.
+- For localhost dev servers also pass `--no-proxy-server`. Bind servers to 127.0.0.1.
+- Quick look: `chrome-headless-shell --single-process --no-proxy-server --screenshot="$TMPDIR/shot.png" --window-size=1280,800 <url>`, then Read the PNG.
+- Playwright: `chromium.launch({ args: ['--single-process', '--no-proxy-server'] })`.
