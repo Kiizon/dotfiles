@@ -1,12 +1,12 @@
 local wezterm = require("wezterm")
 local act = wezterm.action
 local config = wezterm.config_builder()
-local TRANSPARENT = "rgba(0,0,0,0)"
+local TAB_STRIP = "#1f1d30"  -- solid, a shade darker than the Rose Pine Moon base so the tabs stand out
 
 -- Rose Pine Moon, with brighter grey so muted text stays readable on a see-through background
 local scheme = wezterm.color.get_builtin_schemes()["rose-pine-moon"]
 scheme.brights[1] = "#908caa"
-scheme.tab_bar = { background = TRANSPARENT }  -- let the blurred window show through the tab strip
+scheme.tab_bar = { background = TAB_STRIP }
 config.color_schemes = { ["rose-pine-moon+"] = scheme }
 config.color_scheme = "rose-pine-moon+"
 
@@ -75,13 +75,13 @@ wezterm.on("format-tab-title", function(tab, _, _, _, hover, max_width)
   -- max_width shrinks when many tabs are open; 4 cells go to the arrows and padding
   local title = wezterm.truncate_right((tab.tab_index + 1) .. ": " .. tab_name(tab), math.max(max_width - 4, 1))
   return {
-    { Background = { Color = TRANSPARENT } },
+    { Background = { Color = TAB_STRIP } },
     { Foreground = { Color = c.bg } },
     { Text = wezterm.nerdfonts.pl_right_hard_divider },
     { Background = { Color = c.bg } },
     { Foreground = { Color = c.fg } },
     { Text = " " .. title .. " " },
-    { Background = { Color = TRANSPARENT } },
+    { Background = { Color = TAB_STRIP } },
     { Foreground = { Color = c.bg } },
     { Text = wezterm.nerdfonts.pl_left_hard_divider },
   }
