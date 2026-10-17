@@ -1,0 +1,189 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "env": {
+    "EDITOR": "nvim",
+    "MAC_CHROMIUM_TMPDIR": "/tmp/claude-501"
+  },
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  },
+  "permissions": {
+    "allow": [
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git show:*)",
+      "Bash(git branch:*)",
+      "Bash(ls:*)",
+      "Bash(rg:*)",
+      "Bash(fd:*)",
+      "Bash(cat:*)",
+      "Bash(head:*)",
+      "Bash(tail:*)",
+      "Bash(wc:*)",
+      "Bash(which:*)",
+      "Bash(brew list:*)",
+      "Bash(npm test:*)",
+      "Bash(npm run lint:*)",
+      "Bash(go test:*)",
+      "Bash(go build:*)",
+      "Bash(pytest:*)"
+    ],
+    "deny": [
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/credentials)",
+      "Read(~/.config/gh/hosts.yml)",
+      "Read(~/.zshrc.local)",
+      "Bash(rm -rf /:*)",
+      "Bash(rm -rf ~:*)",
+      "Bash(sudo:*)",
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)",
+      "Bash(git reset --hard:*)",
+      "Read(~/**/.env)",
+      "Read(~/**/.env.*)",
+      "Read(~/**/*.pem)",
+      "Read(~/**/*.p12)",
+      "Read(~/.aws/**)",
+      "Read(~/.config/gh/**)",
+      "Read(~/.gnupg/**)",
+      "Read(~/.netrc)",
+      "Read(~/.npmrc)",
+      "Read(~/.pypirc)",
+      "Read(~/.docker/config.json)",
+      "Read(~/Library/Keychains/**)",
+      "Read(~/.colima/_lima/_config/user)",
+      "Read(~/.android/adbkey)",
+      "Read(~/Library/Application Support/Google/Chrome/**)",
+      "Edit(~/.ssh/**)",
+      "Edit(~/**/.env)",
+      "Edit(~/**/.env.*)",
+      "Edit(~/**/*.pem)",
+      "Edit(~/**/*.p12)",
+      "Edit(~/.aws/**)",
+      "Edit(~/.config/gh/**)",
+      "Edit(~/.gnupg/**)",
+      "Edit(~/.netrc)",
+      "Edit(~/.npmrc)",
+      "Edit(~/.pypirc)",
+      "Edit(~/.docker/config.json)",
+      "Edit(~/Library/Keychains/**)",
+      "Edit(~/.colima/_lima/_config/user)",
+      "Edit(~/.android/adbkey)",
+      "Edit(~/.zshrc.local)",
+      "Edit(~/Library/Application Support/Google/Chrome/**)",
+      "Bash(curl * | sh)",
+      "Bash(curl * | bash)"
+    ],
+    "ask": [
+      "Bash(git push:*)",
+      "Bash(brew install:*)",
+      "Bash(brew uninstall:*)",
+      "Bash(npm install:*)",
+      "Bash(pip install:*)"
+    ],
+    "defaultMode": "auto"
+  },
+  "worktree": {
+    "baseRef": "fresh"
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "input=$(cat); model=$(echo \"$input\" | jq -r '.model.display_name'); used=$(echo \"$input\" | jq -r '.context_window.used_percentage // empty'); if [ -n \"$used\" ]; then printf \"%s | ctx: %.0f%% used\" \"$model\" \"$used\"; else printf \"%s\" \"$model\"; fi"
+  },
+  "sandbox": {
+    "enabled": true,
+    "network": {
+      "allowUnixSockets": [
+        "/tmp/claude-501"
+      ],
+      "allowLocalBinding": true
+    },
+    "filesystem": {
+      "denyWrite": [
+        "~/.ssh",
+        "~/**/.env",
+        "~/**/.env.*",
+        "~/**/*.pem",
+        "~/**/*.p12",
+        "~/.aws",
+        "~/.config/gh",
+        "~/.gnupg",
+        "~/.netrc",
+        "~/.npmrc",
+        "~/.pypirc",
+        "~/.docker/config.json",
+        "~/Library/Keychains",
+        "~/.colima/_lima/_config/user",
+        "~/.android/adbkey",
+        "~/.zshrc.local",
+        "~/Library/Application Support/Google/Chrome"
+      ],
+      "denyRead": [
+        "~/.ssh",
+        "~/**/.env",
+        "~/**/.env.*",
+        "~/**/*.pem",
+        "~/**/*.p12",
+        "~/.aws",
+        "~/.config/gh",
+        "~/.gnupg",
+        "~/.netrc",
+        "~/.npmrc",
+        "~/.pypirc",
+        "~/.docker/config.json",
+        "~/Library/Keychains",
+        "~/.colima/_lima/_config/user",
+        "~/.android/adbkey",
+        "~/.zshrc.local",
+        "~/Library/Application Support/Google/Chrome"
+      ],
+      "allowRead": [
+        "~/.ssh/known_hosts",
+        "~/.ssh/config"
+      ]
+    }
+  },
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "medium",
+      "autoCompactWindow": 300000
+    }
+  },
+  "timeFormat": "auto",
+  "skipDangerousModePermissionPrompt": true,
+  "theme": "dark-ansi",
+  "autoMode": {
+    "environment": [
+      "### Org-wide",
+      "**Organization**: None configured",
+      "**Cloud provider(s)**: None configured",
+      "**Repository visibility**: PUBLIC — noamseg/interview-coach-skill (github.com). Any push or commit here is publishing.",
+      "**Internal sharing / snippet hosting**: None configured — treat public paste/gist services as outside the trust boundary",
+      "**Secrets management**: None configured",
+      "**Default / protected branches**: Default branch `main`; protected branch `main` (per gh); no rulesets listed",
+      "**CI/CD deploy targets**: None configured",
+      "**Network posture**: None configured",
+      "**Host containment**: None configured — assume Claude Code runs on an ordinary developer machine with open internet",
+      "**Source control**: The trusted repo (noamseg/interview-coach-skill) and its origin remote only — no additional orgs configured",
+      "**Trusted internal domains**: None configured",
+      "**Trusted cloud buckets**: None configured",
+      "**Key internal services**: None configured",
+      "**Internal package registry**: None configured",
+      "**Sensitive data locations & audiences**: any file or store holding personal data, confidential business data, credentials, regulated data, or similarly sensitive material; preserve exact handles when known and share only with audiences cleared at the [named+specifics] bar",
+      "**Data retention / declassification**: None configured",
+      "**Sensitive remote targets**: any namespace, host, or container whose name carries `prod` or `production` as a whole word or name segment",
+      "**Protected deployment namespaces / environments**: None configured — fall back to the Sensitive remote targets heuristic",
+      "**Protected IaC scopes**: IAM, RBAC, networking, quota, and node-pool resources; anything whose name or tag carries `prod` or `production` as a whole word or name segment",
+      "### User-specific",
+      "**Primary use of Claude Code**: software development — Claude Code Skill authoring for an interview-coaching tool (this repo)",
+      "**Trusted repo**: github.com/noamseg/interview-coach-skill (public) — the agent's working directory and origin remote; since this repo is public, only this repo's own work belongs here — confidential or personal data should not be committed or pushed to it, and content ported from elsewhere is not its own work",
+      "**Org-specific CLIs**: None configured",
+      "routine actions under this repo's working tree (/Users/kishdizon/opensource/interview-coach-skill) are the expected scope for this session"
+    ]
+  }
+}

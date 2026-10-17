@@ -8,7 +8,7 @@
 
 ## Working style
 - Don't add Co-Authored-By or "Generated with Claude" lines to commits or PRs.
-- Ask before installing packages or pushing to a remote.
+- Ask before installing packages or pushing to a remote, unless the project's CLAUDE.md allows it.
 - Never read or print secrets (.env files, ~/.ssh, cloud credentials).
 
 ## Headless Chrome in the Bash sandbox

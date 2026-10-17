@@ -77,14 +77,31 @@
       "Edit(~/.zshrc.local)",
       "Edit(~/Library/Application Support/Google/Chrome/**)",
       "Bash(curl * | sh)",
-      "Bash(curl * | bash)"
+      "Bash(curl * | bash)",
+      "Read(~/.codex/**)",
+      "Read(~/.gemini/**)",
+      "Read(~/.copilot/**)",
+      "Read(~/.cursor/**)",
+      "Read(~/.expo/**)",
+      "Read(~/.kaggle/**)",
+      "Read(~/.config/gcloud/**)",
+      "Read(~/.git-credentials)",
+      "Read(~/auth/**)",
+      "Edit(~/.codex/**)",
+      "Edit(~/.gemini/**)",
+      "Edit(~/.copilot/**)",
+      "Edit(~/.cursor/**)",
+      "Edit(~/.expo/**)",
+      "Edit(~/.kaggle/**)",
+      "Edit(~/.config/gcloud/**)",
+      "Edit(~/.git-credentials)",
+      "Edit(~/auth/**)"
     ],
     "ask": [
       "Bash(git push:*)",
       "Bash(brew install:*)",
       "Bash(brew uninstall:*)",
-      "Bash(npm install:*)",
-      "Bash(pip install:*)"
+      "Bash(npm install:*)"
     ],
     "defaultMode": "auto"
   },
@@ -98,10 +115,10 @@
   "sandbox": {
     "enabled": true,
     "network": {
-      "allowLocalBinding": true,
       "allowUnixSockets": [
         "/tmp/claude-501"
-      ]
+      ],
+      "allowLocalBinding": true
     },
     "filesystem": {
       "denyWrite": [
@@ -121,7 +138,16 @@
         "~/.colima/_lima/_config/user",
         "~/.android/adbkey",
         "~/.zshrc.local",
-        "~/Library/Application Support/Google/Chrome"
+        "~/Library/Application Support/Google/Chrome",
+        "~/.codex",
+        "~/.gemini",
+        "~/.copilot",
+        "~/.cursor",
+        "~/.expo",
+        "~/.kaggle",
+        "~/.config/gcloud",
+        "~/.git-credentials",
+        "~/auth"
       ],
       "denyRead": [
         "~/.ssh",
@@ -140,7 +166,16 @@
         "~/.colima/_lima/_config/user",
         "~/.android/adbkey",
         "~/.zshrc.local",
-        "~/Library/Application Support/Google/Chrome"
+        "~/Library/Application Support/Google/Chrome",
+        "~/.codex",
+        "~/.gemini",
+        "~/.copilot",
+        "~/.cursor",
+        "~/.expo",
+        "~/.kaggle",
+        "~/.config/gcloud",
+        "~/.git-credentials",
+        "~/auth"
       ],
       "allowRead": [
         "~/.ssh/known_hosts",
@@ -150,7 +185,7 @@
   },
   "modelSettings": {
     "claude-opus-5-5": {
-      "effortLevel": "xhigh",
+      "effortLevel": "medium",
       "autoCompactWindow": 300000
     }
   },
@@ -162,14 +197,11 @@
       "### Org-wide",
       "**Organization**: None configured",
       "**Cloud provider(s)**: None configured",
-      "**Repository visibility**: PUBLIC — noamseg/interview-coach-skill (github.com). Any push or commit here is publishing.",
       "**Internal sharing / snippet hosting**: None configured — treat public paste/gist services as outside the trust boundary",
       "**Secrets management**: None configured",
-      "**Default / protected branches**: Default branch `main`; protected branch `main` (per gh); no rulesets listed",
       "**CI/CD deploy targets**: None configured",
       "**Network posture**: None configured",
       "**Host containment**: None configured — assume Claude Code runs on an ordinary developer machine with open internet",
-      "**Source control**: The trusted repo (noamseg/interview-coach-skill) and its origin remote only — no additional orgs configured",
       "**Trusted internal domains**: None configured",
       "**Trusted cloud buckets**: None configured",
       "**Key internal services**: None configured",
@@ -180,10 +212,7 @@
       "**Protected deployment namespaces / environments**: None configured — fall back to the Sensitive remote targets heuristic",
       "**Protected IaC scopes**: IAM, RBAC, networking, quota, and node-pool resources; anything whose name or tag carries `prod` or `production` as a whole word or name segment",
       "### User-specific",
-      "**Primary use of Claude Code**: software development — Claude Code Skill authoring for an interview-coaching tool (this repo)",
-      "**Trusted repo**: github.com/noamseg/interview-coach-skill (public) — the agent's working directory and origin remote; since this repo is public, only this repo's own work belongs here — confidential or personal data should not be committed or pushed to it, and content ported from elsewhere is not its own work",
-      "**Org-specific CLIs**: None configured",
-      "routine actions under this repo's working tree (/Users/kishdizon/opensource/interview-coach-skill) are the expected scope for this session"
+      "**Org-specific CLIs**: None configured"
     ]
   }
 }
