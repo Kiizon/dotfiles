@@ -22,21 +22,5 @@ brew "node"
 brew "go"
 brew "python@3.12"
 brew "pipx"
-brew "openjdk"
-brew "javacc"
 
-# Databases and containers
-brew "mysql"
-brew "postgresql@16"
-brew "colima"
-brew "docker"
-brew "docker-buildx"
-brew "docker-compose"
-
-# Other
-brew "awscli"
-brew "cocoapods"
-brew "ffmpeg"
-brew "yt-dlp"
-brew "poppler"
 cask "rectangle"

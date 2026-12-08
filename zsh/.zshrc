@@ -7,7 +7,6 @@ path=(
   ~/.local/bin   # claude
   ~/go/bin       # go install
 )
-export JAVA_HOME=/opt/homebrew/opt/openjdk
 export EDITOR=nvim VISUAL=nvim
 
 # Aliases
