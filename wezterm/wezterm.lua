@@ -10,6 +10,7 @@ scheme.tab_bar = { background = TAB_STRIP }
 config.color_schemes = { ["rose-pine-moon+"] = scheme }
 config.color_scheme = "rose-pine-moon+"
 
+config.font_dirs = { wezterm.home_dir .. "/Library/Fonts" }
 config.font = wezterm.font("Hack Nerd Font")
 config.font_size = 17.0
 config.max_fps = 120
